@@ -1,0 +1,436 @@
+/* ============================================================
+   CSS RESET & BASE
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --clr-bg:         #f0f4f8;
+  --clr-surface:    #ffffff;
+  --clr-primary:    #4f46e5;
+  --clr-primary-dk: #3730a3;
+  --clr-danger:     #ef4444;
+  --clr-text:       #1e293b;
+  --clr-muted:      #64748b;
+  --clr-border:     #e2e8f0;
+
+  /* Category palette */
+  --clr-food:      #f97316;
+  --clr-transport: #3b82f6;
+  --clr-fun:       #a855f7;
+
+  --radius:  12px;
+  --shadow:  0 2px 12px rgba(0, 0, 0, 0.08);
+  --transition: 0.2s ease;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--clr-bg);
+  color: var(--clr-text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ============================================================
+   LAYOUT WRAPPER
+   ============================================================ */
+.app-wrapper {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.app-header {
+  text-align: center;
+  padding: 24px 0 8px;
+}
+
+.app-header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--clr-primary);
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  font-size: 0.875rem;
+  color: var(--clr-muted);
+  margin-top: 4px;
+}
+
+/* ============================================================
+   BALANCE CARD
+   ============================================================ */
+.balance-card {
+  background: linear-gradient(135deg, var(--clr-primary), var(--clr-primary-dk));
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 24px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(79, 70, 229, 0.35);
+}
+
+.balance-label {
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.85;
+  margin-bottom: 6px;
+}
+
+.balance-amount {
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+/* ============================================================
+   GENERIC CARD
+   ============================================================ */
+.card {
+  background: var(--clr-surface);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.section-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--clr-text);
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--clr-border);
+}
+
+/* ============================================================
+   FORM
+   ============================================================ */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--clr-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--clr-border);
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  color: var(--clr-text);
+  background: var(--clr-bg);
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.form-group select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--clr-primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+  background: #fff;
+}
+
+.form-group input.is-invalid,
+.form-group select.is-invalid {
+  border-color: var(--clr-danger);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+}
+
+/* Error messages */
+.error-msg {
+  font-size: 0.78rem;
+  color: var(--clr-danger);
+  display: none;
+}
+
+.error-msg.visible {
+  display: block;
+}
+
+/* Submit button */
+.btn-add {
+  width: 100%;
+  padding: 12px;
+  background: var(--clr-primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+  margin-top: 4px;
+}
+
+.btn-add:hover {
+  background: var(--clr-primary-dk);
+}
+
+.btn-add:active {
+  transform: scale(0.98);
+}
+
+/* ============================================================
+   PIE CHART
+   ============================================================ */
+.chart-container {
+  position: relative;
+  width: 100%;
+  max-width: 260px;
+  margin: 0 auto;
+}
+
+.chart-empty {
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--clr-muted);
+  margin-top: 8px;
+}
+
+/* ============================================================
+   TRANSACTION LIST
+   ============================================================ */
+.list-empty {
+  font-size: 0.875rem;
+  color: var(--clr-muted);
+  text-align: center;
+  padding: 12px 0;
+}
+
+.transaction-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 2px;
+
+  /* Custom scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: var(--clr-border) transparent;
+}
+
+.transaction-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.transaction-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.transaction-list::-webkit-scrollbar-thumb {
+  background: var(--clr-border);
+  border-radius: 4px;
+}
+
+/* Individual item */
+.transaction-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--clr-bg);
+  border-left: 4px solid var(--clr-muted);
+  animation: slideIn 0.2s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Category accent colors on left border */
+.transaction-item[data-category="Food"]      { border-left-color: var(--clr-food); }
+.transaction-item[data-category="Transport"] { border-left-color: var(--clr-transport); }
+.transaction-item[data-category="Fun"]       { border-left-color: var(--clr-fun); }
+
+.item-icon {
+  font-size: 1.375rem;
+  flex-shrink: 0;
+}
+
+.item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.item-name {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.item-category {
+  font-size: 0.75rem;
+  color: var(--clr-muted);
+  margin-top: 1px;
+}
+
+.item-amount {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--clr-text);
+  flex-shrink: 0;
+}
+
+/* Delete button */
+.btn-delete {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--clr-muted);
+  font-size: 1.1rem;
+  padding: 4px;
+  border-radius: 6px;
+  transition: color var(--transition), background var(--transition);
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.btn-delete:hover {
+  color: var(--clr-danger);
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* ============================================================
+   RESPONSIVE — larger screens get a bit more breathing room
+   ============================================================ */
+@media (min-width: 520px) {
+  .app-wrapper {
+    padding: 24px 24px 64px;
+  }
+
+  .balance-amount {
+    font-size: 2.75rem;
+  }
+}
+
+/* ============================================================
+   DARK MODE
+   ============================================================ */
+body.dark {
+  --clr-bg:      #0f172a;
+  --clr-surface: #1e293b;
+  --clr-text:    #f1f5f9;
+  --clr-muted:   #94a3b8;
+  --clr-border:  #334155;
+}
+
+body.dark .form-group input:focus,
+body.dark .form-group select:focus {
+  background: #1e293b;
+}
+
+body.dark .form-group input,
+body.dark .form-group select {
+  background: #0f172a;
+  color: #f1f5f9;
+}
+
+/* ============================================================
+   DARK MODE TOGGLE BUTTON
+   ============================================================ */
+.btn-dark-mode {
+  margin-top: 10px;
+  padding: 7px 16px;
+  background: transparent;
+  border: 1.5px solid var(--clr-primary);
+  border-radius: 20px;
+  color: var(--clr-primary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+
+.btn-dark-mode:hover {
+  background: var(--clr-primary);
+  color: #fff;
+}
+
+/* ============================================================
+   OVER LIMIT — amount > $100
+   ============================================================ */
+.item-amount.over-limit {
+  color: #ef4444;
+  font-weight: 800;
+}
+
+/* ============================================================
+   LIST HEADER — title + sort dropdown row
+   ============================================================ */
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--clr-border);
+}
+
+.list-header .section-title {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+#sortSelect {
+  padding: 6px 28px 6px 10px;
+  border: 1.5px solid var(--clr-border);
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--clr-text);
+  background: var(--clr-bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  outline: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+#sortSelect:focus {
+  border-color: var(--clr-primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
